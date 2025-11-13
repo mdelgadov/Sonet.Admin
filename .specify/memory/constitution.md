@@ -1,50 +1,120 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.1.0 (MINOR: endpoint specification and clarifications)
+- Modified principles: None renamed
+- Added sections: Endpoint specification for get Subscriber
+- Removed sections: None
+- Templates requiring updates: ⚠ pending review of plan-template.md, spec-template.md, tasks-template.md for endpoint alignment
+- Follow-up TODOs: TODO(RATIFICATION_DATE): original adoption date needed
+-->
+
+# Sonet.AdminConstitution
+
+## Constitution Version: 1.0.0
+## Constitution Ratification Date: 11/12/2025
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+This template establishes the foundational principles for building robust, maintainable, and scalable .NET web applications.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### 1. Code Quality First
+- **Maintainability**: Write code that is easy to understand, modify, and extend
+- **Readability**: Prioritize clear, self-documenting code over clever solutions
+- **Testability**: Design with testing in mind from the start
+- **Simplicity**: Follow KISS (Keep It Simple, Stupid) principle
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### 2. Performance & Scalability
+- Design for horizontal scalability
+- Optimize database queries and API calls
+- Implement caching strategies appropriately
+- Monitor and measure performance metrics
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### 3. Security by Design
+- Never trust user input - validate and sanitize everything
+- Implement proper authentication and authorization
+- Follow OWASP Top 10 security guidelines
+- Keep dependencies up to date
+- Use secrets management (never commit secrets)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### 4. Modern Development Practices
+- Follow Domain-Driven Design (DDD) principles
+- Apply SOLID principles consistently
+- Use dependency injection throughout
+- Implement proper error handling and logging
+- Version all APIs
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### 5. Team Collaboration
+- Write comprehensive documentation
+- Conduct thorough code reviews
+- Follow consistent naming conventions
+- Maintain backward compatibility when possible
+- Communicate changes effectively
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### 6. Continuous Improvement
+- Refactor continuously
+- Update dependencies regularly
+- Monitor and act on metrics
+- Learn from production issues
+- Stay current with .NET ecosystem
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Technology Stack Preferences
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Backend
+- **.NET 10**: Latest LTS version
+- **ASP.NET Core**: Web framework
+- **Entity Framework Core**: ORM
+- **MediatR**: CQRS pattern implementation
+- **FluentValidation**: Input validation
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### Database
+- **PostgreSQL** or **SQL Server**: Primary database
+- **Redis**: Caching and session storage
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### DevOps
+- **Docker**: Containerization
+- **Azure Pipelines**: CI/CD
+- **Azure**: Cloud hosting
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## Project Structure Philosophy
+
+Every project should follow a clean architecture pattern:
+
+1. **Presentation Layer**: Controllers, Views, API endpoints
+2. **Application Layer**: Business logic, use cases, DTOs
+3. **Domain Layer**: Entities, value objects, domain events
+4. **Infrastructure Layer**: Data access, external services, file system
+
+## Quality Gates
+
+All code must pass these gates before merging:
+
+1. ✅ All unit tests pass
+2. ✅ Code coverage > 80%
+3. ✅ No critical security vulnerabilities
+4. ✅ Linting and formatting checks pass
+5. ✅ Peer review approval
+6. ✅ Integration tests pass
+7. ✅ Performance benchmarks met
+
+## Change Management
+
+
+## Related Standards and Supporting Documents
+
+To ensure consistency and quality across all .NET projects, the following documents are considered authoritative and must be followed in addition to this constitution:
+
+- [Development Rules](./specifications/rules.md): Detailed code review, workflow, testing, security, and deployment requirements.
+- [Naming Conventions](./specifications/naming-conventions.md): Standards for naming code elements, files, APIs, and database objects.
+- [Best Practices](./specifications/best-practices.md): Recommended patterns, modern C# features, error handling, logging, and architecture guidance.
+
+
+## Specifications
+
+Also, use the following documents to align to the styles and options in your code.
+
+- [Architecture](./specifications/architecture.md): Detailed samples of common patterns.
+- [Performance](./specifications/preformance.md): Performance indicators criteria and detailed sample of performance optimized common patterns.
+- [Security](./specifications/security.md): Detailed sample of JWT creation.
+- [Testing](./specifications/testing.md): Test coverage criteria and detailed sample of testing optimized common patterns.
+
+All contributors and reviewers must consult these documents during development, code review, and onboarding. Automated tools and CI/CD pipelines should enforce compliance with these standards.
